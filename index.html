@@ -1,4 +1,4 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -8,10 +8,18 @@
     body {
       margin: 0;
       padding: 0;
-      background: linear-gradient(135deg, #fff0f6, #ffe6f0, #ffd6e8);
       font-family: 'Comic Sans MS', cursive, sans-serif;
       overflow-x: hidden;
       perspective: 1000px;
+      background: linear-gradient(135deg, #fff0f6, #ffe6f0, #ffd6e8);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     h1 {
@@ -24,7 +32,9 @@
 
     @keyframes bump {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
+      25% { transform: scale(1.08); }
+      50% { transform: scale(1.12); }
+      75% { transform: scale(1.05); }
     }
 
     .timer {
@@ -50,22 +60,21 @@
       font-size: 2rem;
       color: white;
       font-weight: bold;
+      animation: giftBounce 2s infinite;
     }
+
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
     .gift-box:before, .gift-box:after {
       content: "";
       position: absolute;
       background: #fff;
     }
-    .gift-box:before {
-      width: 40px;
-      height: 100%;
-      left: 80px;
-    }
-    .gift-box:after {
-      height: 40px;
-      width: 100%;
-      top: 80px;
-    }
+    .gift-box:before { width: 40px; height: 100%; left: 80px; }
+    .gift-box:after { height: 40px; width: 100%; top: 80px; }
 
     .love-letter {
       max-width: 700px;
@@ -116,50 +125,17 @@
       z-index: 9999;
     }
 
-    .heart, .petal, .sparkle, .butterfly {
-      position: absolute;
-      user-select: none;
-    }
+    .heart, .petal, .sparkle, .butterfly { position: absolute; user-select: none; }
 
-    .heart {
-      font-size: 20px;
-      color: #ff69b4;
-      animation: floatUp 6s linear infinite;
-    }
+    .heart { font-size: 20px; color: #ff69b4; animation: floatUp 6s linear infinite; }
+    .petal { font-size: 18px; color: pink; animation: fall 7s linear infinite; }
+    .sparkle { font-size: 12px; color: gold; animation: twinkle 2s ease-in-out infinite; }
+    .butterfly { font-size: 28px; animation: fly 10s linear infinite, flutter 0.6s ease-in-out infinite alternate; }
 
-    .petal {
-      font-size: 18px;
-      color: pink;
-      animation: fall 7s linear infinite;
-    }
+    @keyframes floatUp { from { transform: translateY(100vh) scale(0.5); opacity: 1; } to { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+    @keyframes fall { from { transform: translateY(-10vh) rotate(0deg); opacity: 1; } to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+    @keyframes twinkle { 0%,100%{opacity:0;transform:scale(0.5);}50%{opacity:1;transform:scale(1.2);} }
 
-    .sparkle {
-      font-size: 12px;
-      color: gold;
-      animation: twinkle 2s ease-in-out infinite;
-    }
-
-    .butterfly {
-      font-size: 28px;
-      animation: fly 10s linear infinite, flutter 0.6s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatUp {
-      from { transform: translateY(100vh) scale(0.5); opacity: 1; }
-      to { transform: translateY(-10vh) scale(1.5); opacity: 0; }
-    }
-
-    @keyframes fall {
-      from { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-      to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-    }
-
-    @keyframes twinkle {
-      0%, 100% { opacity: 0; transform: scale(0.5); }
-      50% { opacity: 1; transform: scale(1.2); }
-    }
-
-    /* 3D Butterfly flying */
     @keyframes fly {
       0% { transform: translate3d(-10vw, 50vh, 0) rotateY(0deg); }
       25% { transform: translate3d(30vw, 20vh, 200px) rotateY(90deg); }
@@ -167,11 +143,7 @@
       75% { transform: translate3d(90vw, 30vh, 100px) rotateY(270deg); }
       100% { transform: translate3d(110vw, 60vh, 0) rotateY(360deg); }
     }
-
-    @keyframes flutter {
-      from { transform: scaleX(1); }
-      to { transform: scaleX(-1); }
-    }
+    @keyframes flutter { from { transform: scaleX(1); } to { transform: scaleX(-1); } }
 
     .music-control {
       position: fixed;
@@ -195,7 +167,9 @@
 
   <!-- Gift Box -->
   <div class="gift-box" id="giftBox">🎁</div>
-  <div class="love-letter" id="loveLetter">To the man who taught me what love truly means 💖
+  <div class="love-letter" id="loveLetter">
+    <!-- Your love letter content here -->
+    To the man who taught me what love truly means 💖
 
 From a friend, you became my love,
 From my love, you’ll soon be my husband 💍✨
@@ -207,8 +181,7 @@ A journey filled with joy, success, and countless blessings.
 Believe me, I’m more excited for your birthday than you are—
 Because celebrating you is my greatest happiness. 🎂💫
 
-
-    Through every high and every low,
+Through every high and every low,
 I promise to walk with you, hand in hand 🤝
 Even when shadows fade in the dark,
 My love will never leave you—
@@ -234,9 +207,9 @@ Life has shown me one truth—
 You are my everything.
 And I exist only to celebrate forever with you. 💝
 
-Happy Birthday, my love 🌹🥂💋
-  </div>
+Happy Birthday, my love 🌹🥂💋  </div>
 
+  <!-- Slideshow -->
   <div class="slideshow">
     <img src="https://media.istockphoto.com/id/2180419487/photo/miniature-girl-and-boy-holding-umbrella-isolate-on-white-background.jpg?s=612x612&w=0&k=20&c=cquKzEgms1yH1hyTHW7ZifrrwvDDHPdJfnIQTmd_nzo=" class="active" alt="Holding Hands">
     <img src="https://media.istockphoto.com/id/177384727/photo/boy-kissing-girl.jpg?s=612x612&w=0&k=20&c=P9k8Cy5dDJpFtl2ZhgwnUswpsLqK-V5A4yoj6d_e3Ik=" alt="Boy Kissing Girl">
@@ -245,6 +218,7 @@ Happy Birthday, my love 🌹🥂💋
     <img src="https://media.istockphoto.com/id/803513404/photo/big-hug.jpg?s=612x612&w=0&k=20&c=zT-yNbZgNbdHjUW83ozDT2CEttDHVBt45ztQPUvEZA0=" alt="Hug">
   </div>
 
+  <!-- Decorations -->
   <div class="decorations" id="decor"></div>
 
   <!-- Audio -->
@@ -260,7 +234,6 @@ Happy Birthday, my love 🌹🥂💋
         const startDate = new Date("2024-12-09T11:00:00");
         const now = new Date();
         let diff = now - startDate;
-
         let years = Math.floor(diff / (1000*60*60*24*365));
         diff -= years * (1000*60*60*24*365);
         let months = Math.floor(diff / (1000*60*60*24*30));
@@ -272,7 +245,6 @@ Happy Birthday, my love 🌹🥂💋
         let minutes = Math.floor(diff / (1000*60));
         diff -= minutes * (1000*60);
         let seconds = Math.floor(diff / 1000);
-
         document.getElementById("timer").innerText = 
           `Together for ${years}y ${months}m ${days}d ${hours}h ${minutes}m ${seconds}s 💞`;
       }
@@ -299,13 +271,12 @@ Happy Birthday, my love 🌹🥂💋
         decor.appendChild(el);
         setTimeout(() => el.remove(), duration*1000);
       }
-
       setInterval(() => createElement("div", "heart", "❤️", 6), 400);
       setInterval(() => createElement("div", "petal", "🌸", 7), 1000);
       setInterval(() => createElement("div", "sparkle", "✨", 2), 500);
       setInterval(() => createElement("div", "butterfly", "🦋", 10), 3000);
 
-      // Gift Box
+      // Gift Box click
       const giftBox = document.getElementById("giftBox");
       const loveLetter = document.getElementById("loveLetter");
       giftBox.addEventListener("click", () => {
@@ -332,7 +303,4 @@ Happy Birthday, my love 🌹🥂💋
   </script>
 </body>
 </html>
-
-
-
 
